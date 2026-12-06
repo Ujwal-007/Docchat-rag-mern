@@ -1,0 +1,35 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build: ./server
+    environment:
+      PORT: 5001
+      MONGO_URI: mongodb://mongo:27017/docchat
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev-refresh-secret-change-me}
+      CLIENT_URL: http://localhost:8081
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      DAILY_MESSAGE_LIMIT: ${DAILY_MESSAGE_LIMIT:-30}
+      TRUST_PROXY: "1"
+      COOKIE_SECURE: "false"   # plain http on localhost; remove behind HTTPS
+    depends_on:
+      - mongo
+
+  client:
+    build: ./client
+    ports:
+      - "8081:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:
