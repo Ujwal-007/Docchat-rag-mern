@@ -74,20 +74,20 @@ Tests: `cd server && npm test`
 ### Answers you can verify
 Every answer cites the passages it came from. Click a number to open the exact source.
 
-![Document library](screenshots/library.png)
+![Document library](Screenshots/library.png)
 
 ### Built to be trustworthy
 
 | Says "not found" instead of guessing | Ignores instructions hidden in documents |
 | --- | --- |
-| ![Question not covered by the document](screenshots/refusal.png) | ![Prompt injection ignored](screenshots/injection.png) |
+| ![Question not covered by the document](Screenshots/refusal.png) | ![Prompt injection ignored](Screenshots/injection.png) |
 
 ### Interface
 
 | Login | Mobile |
 | --- | --- |
-| ![Login page](screenshots/login.png) | ![Mobile layout](screenshots/mobile.png) |
+| ![Login page](Screenshots/login.png) | ![Mobile layout](Screenshots/mobile.png) |
 
 ### Runs anywhere with Docker
 
-![Docker containers running](screenshots/docker.png)
+![Docker containers running](Screenshots/docker.png)
