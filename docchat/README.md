@@ -69,3 +69,25 @@ Tests: `cd server && npm test`
 - Streaming responses token by token
 - Embedding-based or hybrid retrieval for better semantic matching
 - Retrieval loads a user's chunks into memory, which is fine for personal-scale use; a search index would be needed beyond that
+## Screenshots
+
+### Answers you can verify
+Every answer cites the passages it came from. Click a number to open the exact source.
+
+![Document library](screenshots/library.png)
+
+### Built to be trustworthy
+
+| Says "not found" instead of guessing | Ignores instructions hidden in documents |
+| --- | --- |
+| ![Question not covered by the document](screenshots/refusal.png) | ![Prompt injection ignored](screenshots/injection.png) |
+
+### Interface
+
+| Login | Mobile |
+| --- | --- |
+| ![Login page](screenshots/login.png) | ![Mobile layout](screenshots/mobile.png) |
+
+### Runs anywhere with Docker
+
+![Docker containers running](screenshots/docker.png)
